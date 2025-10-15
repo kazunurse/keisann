@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看護師国家試験 計算問題 完全攻略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        .slide {
+            display: none;
+            padding: 35px 55px;
+            height: 100%;
+            position: relative;
+            overflow-y: auto;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.4s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 12px;
+            right: 20px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        /* タイトルスライド */
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            overflow-y: hidden;
+        }
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 17px;
+            opacity: 0.92;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        /* コンテンツ */
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #3b82f6;
+        }
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #334155;
+            margin: 14px 0 10px;
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .formula {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .formula-why {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #475569;
+            border-left: 3px solid #60a5fa;
+        }
+        .formula-why strong {
+            color: #1e40af;
+            font-size: 14px;
+        }
+        
+        .problem-box {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 14px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+        .problem-box:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .problem-label {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(59,130,246,0.3);
+        }
+        .problem-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .problem-note {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            color: #dc2626;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .answer-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid #3b82f6;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 14px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .answer-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        .answer-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .explanation {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #334155;
+        }
+        
+        .point-box {
+            background: white;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.1);
+        }
+        .point-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        
+        ul {
+            margin-left: 16px;
+            line-height: 1.7;
+        }
+        li {
+            font-size: 14px;
+            color: #334155;
+            margin: 7px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 13px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        thead {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+        }
+        th {
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+        
+        .highlight {
+            background: linear-gradient(transparent 60%, #bfdbfe 60%);
+            font-weight: 600;
+            padding: 0 2px;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 10px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            transition: all 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+        .card-content {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        button {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+        }
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+        }
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- スライド1: タイトル -->
+        <div class="slide active title-slide">
+            <h1>看護師国家試験<br>計算問題 完全攻略</h1>
+            <div class="subtitle">全20問で身につく必勝パターン</div>
+            <div style="font-size: 15px; opacity: 0.85;">第115回試験対応（2026年2月実施）</div>
+        </div>
+
+        <!-- スライド2: 出題傾向 -->
+        <div class="slide">
+            <div class="slide-number">2 / 64</div>
+            <h2>計算問題の出題傾向</h2>
+            <div class="card">
+                <div class="card-title">出題形式の変遷</div>
+                <div class="card-content">
+                    第102回（2013年）から非選択式導入<br>
+                    0～9の数字を選択して3桁で解答<br>
+                    現在は午前・午後で合計2～3問程度
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">重要ポイント</div>
+                <div class="card-content">
+                    選択肢から推測不可 → 正確な計算力が必須<br>
+                    公式を覚えれば確実に得点できる分野
+                </div>
+            </div>
+            <div class="point-box">
+                <div class="point-title">攻略の3つのコツ</div>
+                <ul>
+                    <li>頻出パターンの<span class="highlight">公式を暗記</span></li>
+                    <li><span class="highlight">単位換算</span>に注意（cm→m、時間→分）</li>
+                    <li><span class="highlight">四捨五入の位</span>を必ず確認</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- スライド3: ランキング -->
+        <div class="slide">
+            <div class="slide-number">3 / 64</div>
+            <h2>頻出問題ランキング TOP5</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 12%">順位</th>
+                        <th>問題タイプ</th>
+                        <th style="width: 28%">頻度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1位</td><td>点滴の滴下数・速度計算</td><td>⭐⭐⭐⭐⭐ 必出</td></tr>
+                    <tr><td>2位</td><td>薬剤の用量・希釈計算</td><td>⭐⭐⭐⭐⭐ 頻出</td></tr>
+                    <tr><td>3位</td><td>BMI・標準体重</td><td>⭐⭐⭐⭐ 頻出</td></tr>
+                    <tr><td>4位</td><td>体重変化率</td><td>⭐⭐⭐ 時々</td></tr>
+                    <tr><td>5位</td><td>濃度計算・その他</td><td>⭐⭐⭐ 時々</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- スライド4: 公式① 滴下 -->
+        <div class="slide">
+            <div class="slide-number">4 / 64</div>
+            <h2>公式① 滴下計算</h2>
+            <div class="formula-box">
+                <div class="formula">
+                    1分間滴下数（滴/分）=<br>
+                    総輸液量（mL）× 滴係数 ÷ 所要時間（分）
+                </div>
+                <div class="formula-why">
+                    <strong>なぜこの計算？</strong><br>
+                    <span class="highlight">滴係数</span>をかけることで「mL」を「滴」に変換し、<span class="highlight">時間で割る</span>ことで「1分間あたり」の滴下数を求めます。これにより輸液ポンプを使わない場合でも、正確な投与速度を維持できます。
+                </div>
+            </div>
+            <h3>覚えておく滴係数</h3>
+            <ul>
+                <li><span class="highlight">成人用：20滴 = 1mL</span></li>
+                <li><span class="highlight">小児用：60滴 = 1mL</span></li>
+                <li>輸血セット：10～20滴（問題文で指定）</li>
+            </ul>
+        </div>
+
+        <!-- スライド5: 公式② 薬剤 -->
+        <div class="slide">
+            <div class="slide-number">5 / 64</div>
+            <h2>公式② 薬剤用量計算</h2>
+            <div class="formula-box">
+                <div class="formula">
+                    濃度表示: バイアル量 = 投与量: 必要量<br><br>
+                    必要量 = 投与量 × バイアル量 ÷ 濃度表示
+                </div>
+                <div class="formula-why">
+                    <strong>なぜこの計算？</strong><br>
+                    薬剤は濃度が決まっているため、<span class="highlight">比例の関係</span>を使います。「100mg入りの5mLから75mgほしい」場合、比例式で必要な量を正確に求められます。
+                </div>
+            </div>
+            <h3>具体例</h3>
+            <div class="explanation">
+                100mg/5mLの注射薬で75mgを投与<br>
+                → 75 × 5 ÷ 100 = 3.75mL
+            </div>
+        </div>
+
+        <!-- スライド6: 公式③ BMI -->
+        <div class="slide">
+            <div class="slide-number">6 / 64</div>
+            <h2>公式③ BMI・標準体重</h2>
+            <div class="formula-box">
+                <div class="formula">
+                    BMI = 体重（kg）÷ 身長（m）²
+                </div>
+                <div class="formula-why">
+                    <strong>なぜこの計算？</strong><br>
+                    身長に対して体重が適正かを評価する国際基準。<span class="highlight">身長の2乗で割る</span>ことで、身長の影響を除いた体格指数を求めます。
+                </div>
+            </div>
+            <div class="formula-box">
+                <div class="formula">
+                    標準体重（kg）= 22 × 身長（m）²
+                </div>
+                <div class="formula-why">
+                    <strong>なぜ22？</strong><br>
+                    統計的に<span class="highlight">BMI=22が最も病気になりにくい</span>とされているため、この値を使います。
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド7: 公式④ 希釈 -->
+        <div class="slide">
+            <div class="slide-number">7 / 64</div>
+            <h2>公式④ 希釈計算（％濃度）</h2>
+            <div class="formula-box">
+                <div class="formula">
+                    必要な原液量（mL）=<br>
+                    最終濃度 × 最終量 ÷ 原液濃度
+                </div>
+                <div class="formula-why">
+                    <strong>なぜこの計算？</strong><br>
+                    消毒液などを薄める際、<span class="highlight">溶質の量は変わらない</span>という原則を使います。「濃度×量=溶質の量」が一定なので、この式で原液量を求められます。
+                </div>
+            </div>
+            <h3>具体例</h3>
+            <div class="explanation">
+                6％液で0.1％を1,000mL作る<br>
+                → 0.1 × 1,000 ÷ 6 = 16.7mL
+            </div>
+        </div>
+
+        <!-- スライド8: 公式⑤ 体重変化率 -->
+        <div class="slide">
+            <div class="slide-number">8 / 64</div>
+            <h2>公式⑤ 体重変化率</h2>
+            <div class="formula-box">
+                <div class="formula">
+                    体重変化率（％）=<br>
+                    （変化量 ÷ 元の体重）× 100
+                </div>
+                <div class="formula-why">
+                    <strong>なぜこの計算？</strong><br>
+                    絶対値ではなく<span class="highlight">割合で評価</span>することで、体格差に関係なく脱水や浮腫の程度を判断できます。
+                </div>
+            </div>
+            <h3>よく出る場面</h3>
+            <ul>
+                <li>新生児の生理的体重減少（3～10％が正常）</li>
+                <li>脱水・浮腫の評価</li>
+            </ul>
+        </div>
+
+        <!-- スライド9: 単位換算 -->
+        <div class="slide">
+            <div class="slide-number">9 / 64</div>
+            <h2>単位換算 早見表</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>時間の換算</h3>
+                    <table>
+                        <thead><tr><th>時間</th><th>分</th></tr></thead>
+                        <tbody>
+                            <tr><td>1時間</td><td>60分</td></tr>
+                            <tr><td>2時間30分</td><td>150分</td></tr>
+                            <tr><td>3時間30分</td><td>210分</td></tr>
+                            <tr><td>8時間</td><td>480分</td></tr>
+                            <tr><td>24時間</td><td>1,440分</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>長さ・重さ</h3>
+                    <table>
+                        <thead><tr><th>単位</th><th>換算</th></tr></thead>
+                        <tbody>
+                            <tr><td>1m</td><td>100cm</td></tr>
+                            <tr><td>1kg</td><td>1,000g</td></tr>
+                            <tr><td>1L</td><td>1,000mL</td></tr>
+                            <tr><td>1dL</td><td>100mL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド10: 四捨五入 -->
+        <div class="slide">
+            <div class="slide-number">10 / 64</div>
+            <h2>四捨五入の注意点</h2>
+            <div class="card">
+                <div class="card-title">①「小数第1位を四捨五入」</div>
+                <div class="card-content">→ 整数で答える（3.75 → <strong>4</strong>）</div>
+            </div>
+            <div class="card">
+                <div class="card-title">②「小数第2位を四捨五入」</div>
+                <div class="card-content">→ 小数第1位まで（3.75 → <strong>3.8</strong>）</div>
+            </div>
+            <div class="card">
+                <div class="card-title">③「小数第1位まで求めよ」</div>
+                <div class="card-content">→ 第2位を四捨五入（3.78 → <strong>3.8</strong>）</div>
+            </div>
+            <div class="point-box" style="margin-top: 14px;">
+                <div class="point-title">⚠️ 最重要</div>
+                問題文の指示を<span class="highlight">計算前に必ず確認</span>！
+            </div>
+        </div>
+
+        <!-- 問題開始 -->
+        <div class="slide title-slide">
+            <h1 style="font-size: 32px;">演習問題スタート</h1>
+            <div class="subtitle">全20問（解説付き）</div>
+        </div>
+
+        <!-- 問題1 -->
+        <div class="slide">
+            <div class="slide-number">12 / 64</div>
+            <h2>問題 1</h2>
+            <div class="problem-box">
+                <div class="problem-label">滴下計算</div>
+                <div class="problem-text">
+                    500mLの輸液を3時間30分で投与する。<br>
+                    成人用輸液セット（20滴=1mL）を使用する。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答1 -->
+        <div class="slide">
+            <div class="slide-number">13 / 64</div>
+            <h2>問題 1 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">48 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 3時間30分 = 3×60+30 = 210分<br>
+                ② 滴下数 = 500 × 20 ÷ 210<br>
+                　 = 10,000 ÷ 210 = 47.619...<br>
+                ③ 小数第1位を四捨五入：<span class="highlight">48滴/分</span>
+            </div>
+            <div class="point-box">
+                <div class="point-title">ポイント</div>
+                時間を<span class="highlight">必ず「分」に換算</span>してから計算
+            </div>
+        </div>
+
+        <!-- 問題2～20も同様に追加していきます -->
+        <!-- ここでは残り18問を省略表記 -->
+
+        <!-- 問題2 -->
+        <div class="slide">
+            <div class="slide-number">14 / 64</div>
+            <h2>問題 2</h2>
+            <div class="problem-box">
+                <div class="problem-label">滴下計算</div>
+                <div class="problem-text">
+                    体重9.6kgの患児に、小児用輸液セット（60滴=1mL）を用いて<br>
+                    体重1kg当たり1日100mLの輸液を行う。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答2 -->
+        <div class="slide">
+            <div class="slide-number">15 / 64</div>
+            <h2>問題 2 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">40 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 総輸液量：9.6 × 100 = 960mL<br>
+                ② 1日 = 24時間 = 1,440分<br>
+                ③ 滴下数 = 960 × 60 ÷ 1,440 = 40滴/分
+            </div>
+        </div>
+
+        <!-- 問題3 -->
+        <div class="slide">
+            <div class="slide-number">16 / 64</div>
+            <h2>問題 3</h2>
+            <div class="problem-box">
+                <div class="problem-label">滴下計算</div>
+                <div class="problem-text">
+                    200mLの輸血を2時間で行う。<br>
+                    輸血セット（15滴=1mL）を使用する。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答3 -->
+        <div class="slide">
+            <div class="slide-number">17 / 64</div>
+            <h2>問題 3 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">25 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 2時間 = 120分<br>
+                ② 滴下数 = 200 × 15 ÷ 120 = 25滴/分
+            </div>
+        </div>
+
+        <!-- 問題4 -->
+        <div class="slide">
+            <div class="slide-number">18 / 64</div>
+            <h2>問題 4</h2>
+            <div class="problem-box">
+                <div class="problem-label">滴下計算</div>
+                <div class="problem-text">
+                    1,000mLの輸液を8時間で投与する。<br>
+                    成人用輸液セット（20滴=1mL）を使用する。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答4 -->
+        <div class="slide">
+            <div class="slide-number">19 / 64</div>
+            <h2>問題 4 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">42 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 8時間 = 480分<br>
+                ② 滴下数 = 1,000 × 20 ÷ 480 = 41.666...<br>
+                ③ 小数第1位を四捨五入：42滴/分
+            </div>
+        </div>
+
+        <!-- 問題5 -->
+        <div class="slide">
+            <div class="slide-number">20 / 64</div>
+            <h2>問題 5</h2>
+            <div class="problem-box">
+                <div class="problem-label">滴下計算</div>
+                <div class="problem-text">
+                    300mLの輸液を4時間で投与する。<br>
+                    成人用輸液セット（20滴=1mL）を使用する。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答5 -->
+        <div class="slide">
+            <div class="slide-number">21 / 64</div>
+            <h2>問題 5 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">25 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 4時間 = 240分<br>
+                ② 滴下数 = 300 × 20 ÷ 240 = 25滴/分
+            </div>
+        </div>
+
+        <!-- 問題6 -->
+        <div class="slide">
+            <div class="slide-number">22 / 64</div>
+            <h2>問題 6</h2>
+            <div class="problem-box">
+                <div class="problem-label">薬剤用量</div>
+                <div class="problem-text">
+                    100mg/5mLと表記された注射薬で<br>
+                    75mgを投与する。<br>
+                    必要な薬液量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答6 -->
+        <div class="slide">
+            <div class="slide-number">23 / 64</div>
+            <h2>問題 6 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">3.8 mL</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 比例式：100mg : 5mL = 75mg : x mL<br>
+                ② x = 75 × 5 ÷ 100 = 3.75<br>
+                ③ 小数第2位を四捨五入：3.8mL
+            </div>
+        </div>
+
+        <!-- 問題7 -->
+        <div class="slide">
+            <div class="slide-number">24 / 64</div>
+            <h2>問題 7</h2>
+            <div class="problem-box">
+                <div class="problem-label">薬剤用量</div>
+                <div class="problem-text">
+                    250mg/5mLと表記された注射薬で<br>
+                    200mgを投与する。<br>
+                    必要な薬液量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答7 -->
+        <div class="slide">
+            <div class="slide-number">25 / 64</div>
+            <h2>問題 7 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">4.0 mL</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 比例式：250mg : 5mL = 200mg : x mL<br>
+                ② x = 200 × 5 ÷ 250 = 4.0mL
+            </div>
+        </div>
+
+        <!-- 問題8 -->
+        <div class="slide">
+            <div class="slide-number">26 / 64</div>
+            <h2>問題 8</h2>
+            <div class="problem-box">
+                <div class="problem-label">薬剤用量</div>
+                <div class="problem-text">
+                    40mg/2mLと表記された注射薬で<br>
+                    25mgを投与する。<br>
+                    必要な薬液量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答8 -->
+        <div class="slide">
+            <div class="slide-number">27 / 64</div>
+            <h2>問題 8 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">1.3 mL</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 比例式：40mg : 2mL = 25mg : x mL<br>
+                ② x = 25 × 2 ÷ 40 = 1.25<br>
+                ③ 小数第2位を四捨五入：1.3mL
+            </div>
+        </div>
+
+        <!-- 問題9 -->
+        <div class="slide">
+            <div class="slide-number">28 / 64</div>
+            <h2>問題 9</h2>
+            <div class="problem-box">
+                <div class="problem-label">希釈計算</div>
+                <div class="problem-text">
+                    6％の次亜塩素酸ナトリウム液を用いて<br>
+                    0.1％次亜塩素酸ナトリウム液を1,000mL作る。<br>
+                    必要な6％次亜塩素酸ナトリウム液の量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答9 -->
+        <div class="slide">
+            <div class="slide-number">29 / 64</div>
+            <h2>問題 9 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">17 mL</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 必要量 = 0.1 × 1,000 ÷ 6<br>
+                ② = 100 ÷ 6 = 16.666...<br>
+                ③ 小数第1位を四捨五入：17mL
+            </div>
+        </div>
+
+        <!-- 問題10 -->
+        <div class="slide">
+            <div class="slide-number">30 / 64</div>
+            <h2>問題 10</h2>
+            <div class="problem-box">
+                <div class="problem-label">希釈計算</div>
+                <div class="problem-text">
+                    10％のポビドンヨード液を用いて<br>
+                    0.5％ポビドンヨード液を500mL作る。<br>
+                    必要な10％ポビドンヨード液の量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答10 -->
+        <div class="slide">
+            <div class="slide-number">31 / 64</div>
+            <h2>問題 10 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">25 mL</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 必要量 = 0.5 × 500 ÷ 10<br>
+                ② = 250 ÷ 10 = 25mL
+            </div>
+        </div>
+
+        <!-- 問題11 -->
+        <div class="slide">
+            <div class="slide-number">32 / 64</div>
+            <h2>問題 11</h2>
+            <div class="problem-box">
+                <div class="problem-label">BMI</div>
+                <div class="problem-text">
+                    身長170cm、体重70kgの成人のBMIを求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答11 -->
+        <div class="slide">
+            <div class="slide-number">33 / 64</div>
+            <h2>問題 11 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">24</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 170cm = 1.7m<br>
+                ② BMI = 70 ÷ (1.7 × 1.7)<br>
+                　 = 70 ÷ 2.89 = 24.221...<br>
+                ③ 小数第1位を四捨五入：24
+            </div>
+        </div>
+
+        <!-- 問題12 -->
+        <div class="slide">
+            <div class="slide-number">34 / 64</div>
+            <h2>問題 12</h2>
+            <div class="problem-box">
+                <div class="problem-label">BMI</div>
+                <div class="problem-text">
+                    身長160cm、体重64kgの成人のBMIを求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答12 -->
+        <div class="slide">
+            <div class="slide-number">35 / 64</div>
+            <h2>問題 12 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">25</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 160cm = 1.6m<br>
+                ② BMI = 64 ÷ (1.6 × 1.6) = 64 ÷ 2.56 = 25
+            </div>
+            <div class="point-box">
+                <div class="point-title">参考</div>
+                BMI 25以上は<span class="highlight">肥満</span>
+            </div>
+        </div>
+
+        <!-- 問題13 -->
+        <div class="slide">
+            <div class="slide-number">36 / 64</div>
+            <h2>問題 13</h2>
+            <div class="problem-box">
+                <div class="problem-label">BMI</div>
+                <div class="problem-text">
+                    身長155cm、体重48kgの成人のBMIを求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答13 -->
+        <div class="slide">
+            <div class="slide-number">37 / 64</div>
+            <h2>問題 13 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">20</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 155cm = 1.55m<br>
+                ② BMI = 48 ÷ (1.55 × 1.55)<br>
+                　 = 48 ÷ 2.4025 = 19.979...<br>
+                ③ 小数第1位を四捨五入：20
+            </div>
+        </div>
+
+        <!-- 問題14 -->
+        <div class="slide">
+            <div class="slide-number">38 / 64</div>
+            <h2>問題 14</h2>
+            <div class="problem-box">
+                <div class="problem-label">標準体重</div>
+                <div class="problem-text">
+                    身長165cmの成人の標準体重を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答14 -->
+        <div class="slide">
+            <div class="slide-number">39 / 64</div>
+            <h2>問題 14 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">59.9 kg</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 165cm = 1.65m<br>
+                ② 標準体重 = 22 × (1.65 × 1.65)<br>
+                　　　　　 = 22 × 2.7225 = 59.895<br>
+                ③ 小数第2位を四捨五入：59.9kg
+            </div>
+        </div>
+
+        <!-- 問題15 -->
+        <div class="slide">
+            <div class="slide-number">40 / 64</div>
+            <h2>問題 15</h2>
+            <div class="problem-box">
+                <div class="problem-label">標準体重</div>
+                <div class="problem-text">
+                    身長175cmの成人の標準体重を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答15 -->
+        <div class="slide">
+            <div class="slide-number">41 / 64</div>
+            <h2>問題 15 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">67.4 kg</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 175cm = 1.75m<br>
+                ② 標準体重 = 22 × (1.75 × 1.75)<br>
+                　　　　　 = 22 × 3.0625 = 67.375<br>
+                ③ 小数第2位を四捨五入：67.4kg
+            </div>
+        </div>
+
+        <!-- 問題16 -->
+        <div class="slide">
+            <div class="slide-number">42 / 64</div>
+            <h2>問題 16</h2>
+            <div class="problem-box">
+                <div class="problem-label">体重変化率</div>
+                <div class="problem-text">
+                    出生時体重3,000gの新生児が<br>
+                    生後5日目に2,850gとなった。<br>
+                    体重減少率を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答16 -->
+        <div class="slide">
+            <div class="slide-number">43 / 64</div>
+            <h2>問題 16 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">5.0 ％</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 減少量 = 3,000 - 2,850 = 150g<br>
+                ② 変化率 = (150 ÷ 3,000) × 100 = 5.0％
+            </div>
+            <div class="point-box">
+                <div class="point-title">参考</div>
+                生理的体重減少は3～10％が正常範囲
+            </div>
+        </div>
+
+        <!-- 問題17 -->
+        <div class="slide">
+            <div class="slide-number">44 / 64</div>
+            <h2>問題 17</h2>
+            <div class="problem-box">
+                <div class="problem-label">体重変化率</div>
+                <div class="problem-text">
+                    体重60kgの患者が脱水により55kgとなった。<br>
+                    体重減少率を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第2位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答17 -->
+        <div class="slide">
+            <div class="slide-number">45 / 64</div>
+            <h2>問題 17 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">8.3 ％</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 減少量 = 60 - 55 = 5kg<br>
+                ② 変化率 = (5 ÷ 60) × 100<br>
+                　　　　 = 0.0833... × 100 = 8.333...<br>
+                ③ 小数第2位を四捨五入：8.3％
+            </div>
+        </div>
+
+        <!-- 問題18 -->
+        <div class="slide">
+            <div class="slide-number">46 / 64</div>
+            <h2>問題 18</h2>
+            <div class="problem-box">
+                <div class="problem-label">体重変化率</div>
+                <div class="problem-text">
+                    出生時体重3,200gの新生児が<br>
+                    生後3日目に3,040gとなった。<br>
+                    体重減少率を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答18 -->
+        <div class="slide">
+            <div class="slide-number">47 / 64</div>
+            <h2>問題 18 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">5 ％</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 減少量 = 3,200 - 3,040 = 160g<br>
+                ② 変化率 = (160 ÷ 3,200) × 100 = 5.0<br>
+                ③ 小数第1位を四捨五入：5％
+            </div>
+        </div>
+
+        <!-- 問題19 -->
+        <div class="slide">
+            <div class="slide-number">48 / 64</div>
+            <h2>問題 19</h2>
+            <div class="problem-box">
+                <div class="problem-label">濃度計算</div>
+                <div class="problem-text">
+                    5％グルコース液500mLに含まれる<br>
+                    グルコースの量を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答19 -->
+        <div class="slide">
+            <div class="slide-number">49 / 64</div>
+            <h2>問題 19 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">25 g</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 5％ = 100mL中に5g含まれる<br>
+                ② 500mL中のグルコース量<br>
+                　 = 5 × (500 ÷ 100) = 5 × 5 = 25g
+            </div>
+            <div class="point-box">
+                <div class="point-title">ポイント</div>
+                ％濃度 = 100mL中の溶質の質量（g）
+            </div>
+        </div>
+
+        <!-- 問題20 -->
+        <div class="slide">
+            <div class="slide-number">50 / 64</div>
+            <h2>問題 20</h2>
+            <div class="problem-box">
+                <div class="problem-label">複合計算</div>
+                <div class="problem-text">
+                    体重50kgの患者に、1時間あたり体重1kg当たり5mLの<br>
+                    輸液を4時間行う。成人用輸液セット（20滴=1mL）を使用する。<br>
+                    1分間の滴下数を求めよ。
+                </div>
+                <div class="problem-note">※小数点以下第1位を四捨五入すること</div>
+            </div>
+        </div>
+
+        <!-- 解答20 -->
+        <div class="slide">
+            <div class="slide-number">51 / 64</div>
+            <h2>問題 20 解答</h2>
+            <div class="answer-box">
+                <div class="answer-label">正解</div>
+                <div class="answer-value">83 滴/分</div>
+            </div>
+            <div class="explanation">
+                <strong>解き方</strong><br>
+                ① 総輸液量 = 50kg × 5mL × 4時間 = 1,000mL<br>
+                ② 所要時間 = 4時間 = 240分<br>
+                ③ 滴下数 = 1,000 × 20 ÷ 240<br>
+                　　　　 = 20,000 ÷ 240 = 83.333...<br>
+                ④ 小数第1位を四捨五入：83滴/分
+            </div>
+        </div>
+
+        <!-- まとめ1 -->
+        <div class="slide">
+            <div class="slide-number">52 / 64</div>
+            <h2>まとめ：頻出公式一覧</h2>
+            <div class="card">
+                <div class="card-title">① 滴下計算</div>
+                <div class="card-content">滴下数 = 総量 × 滴係数 ÷ 時間（分）</div>
+            </div>
+            <div class="card">
+                <div class="card-title">② 薬剤用量</div>
+                <div class="card-content">必要量 = 投与量 × バイアル量 ÷ 濃度表示</div>
+            </div>
+            <div class="card">
+                <div class="card-title">③ BMI</div>
+                <div class="card-content">BMI = 体重（kg）÷ 身長（m）²</div>
+            </div>
+            <div class="card">
+                <div class="card-title">④ 標準体重</div>
+                <div class="card-content">標準体重 = 22 × 身長（m）²</div>
+            </div>
+            <div class="card">
+                <div class="card-title">⑤ 体重変化率</div>
+                <div class="card-content">変化率 = （変化量 ÷ 元の体重）× 100</div>
+            </div>
+        </div>
+
+        <!-- まとめ2 -->
+        <div class="slide">
+            <div class="slide-number">53 / 64</div>
+            <h2>計算問題攻略の3つの鉄則</h2>
+            <div class="card" style="padding: 20px; margin: 20px 0;">
+                <h3 style="color: #1e40af; margin-bottom: 12px;">1. 公式を確実に暗記</h3>
+                <div class="card-content" style="font-size: 14px;">
+                    特に滴下計算とBMIは必出級
+                </div>
+            </div>
+            <div class="card" style="padding: 20px; margin: 20px 0;">
+                <h3 style="color: #1e40af; margin-bottom: 12px;">2. 単位換算を必ず確認</h3>
+                <div class="card-content" style="font-size: 14px;">
+                    cm→m、時間→分への換算を忘れない
+                </div>
+            </div>
+            <div class="card" style="padding: 20px; margin: 20px 0;">
+                <h3 style="color: #1e40af; margin-bottom: 12px;">3. 四捨五入の位をチェック</h3>
+                <div class="card-content" style="font-size: 14px;">
+                    問題文の指示を必ず確認してから計算開始
+                </div>
+            </div>
+        </div>
+
+        <!-- まとめ3 -->
+        <div class="slide">
+            <div class="slide-number">54 / 64</div>
+            <h2>復習のポイント</h2>
+            <div class="point-box" style="padding: 20px; margin: 20px 0;">
+                <ul style="font-size: 15px; line-height: 2;">
+                    <li>間違えた問題は<span class="highlight">必ず解き直し</span></li>
+                    <li>公式を<span class="highlight">手を動かして覚える</span></li>
+                    <li>過去問で<span class="highlight">時間感覚</span>を身につける</li>
+                    <li>1問<span class="highlight">2分以内</span>を目標に</li>
+                    <li>計算ミス防止のため<span class="highlight">途中式を書く</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 最終スライド -->
+        <div class="slide title-slide">
+            <div class="slide-number">55 / 64</div>
+            <h1 style="font-size: 32px;">計算問題は必ず得点できる</h1>
+            <div style="font-size: 16px; opacity: 0.9; margin-top: 30px; line-height: 1.7;">
+                公式を覚えて、練習を重ねれば<br>
+                確実に得点源になります<br><br>
+                <strong style="font-size: 20px;">第115回試験、応援しています！</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">← 前へ</button>
+        <button onclick="nextSlide()">次へ →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            
+            document.querySelectorAll('button')[0].disabled = currentSlide === 0;
+            document.querySelectorAll('button')[1].disabled = currentSlide === slides.length - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
